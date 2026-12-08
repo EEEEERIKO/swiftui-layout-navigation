@@ -9,9 +9,24 @@ import SwiftUI
 
 @main
 struct Task2App: App {
+    
+    @State private var path = NavigationPath()
     var body: some Scene {
-        WindowGroup {
-            ContentView()
+        WindowGroup{
+            NavigationStack(path: $path) {
+                HomeView(path: $path)
+                    .navigationDestination(for: AppRoute.self) { route in switch route {
+                    case .settings:
+                        SettingsView(path: $path)
+                        
+                    case .profile:
+                        ProfileView(path: $path)
+                    }
+                        
+                    }
+            }
         }
     }
 }
+
+
